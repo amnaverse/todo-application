@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Daily Tasks | Todo Application</title>
+  <!-- <link rel="stylesheet" href="css/style.css"> -->
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>My Daily Tasks</h1>
+    <p>Organize and track your daily tasks in one place.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Add Task Form -->
+    <section class="card" aria-labelledby="add-task-heading">
+      <h2 id="add-task-heading">Add a New Task</h2>
+      <form class="task-form" action="#" method="post">
+        <div class="form-group">
+          <label for="task-title">Task title</label>
+          <input type="text" id="task-title" name="title" placeholder="e.g. Finish React assignment" required>
+        </div>
+        <div class="form-group">
+          <label for="due-date">Due date</label>
+          <input type="date" id="due-date" name="dueDate" required>
+        </div>
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Task List -->
+    <section class="card" aria-labelledby="task-list-heading">
+      <div class="list-header">
+        <h2 id="task-list-heading">Your Tasks</h2>
+        <nav class="filters" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active">All</button>
+          <button type="button" class="filter-btn">Active</button>
+          <button type="button" class="filter-btn">Completed</button>
+        </nav>
+      </div>
+
+      <ul class="task-list">
+        <li class="task-item">
+          <input type="checkbox" id="task-1">
+          <label for="task-1" class="task-title">Finish React assignment</label>
+          <span class="priority high">High</span>
+          <time class="due-date" datetime="2026-12-20">Due: 20 Dec 2026</time>
+          <div class="task-actions">
+            <button type="button" class="btn btn-edit">Edit</button>
+            <button type="button" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+
+        <li class="task-item completed">
+          <input type="checkbox" id="task-2" checked>
+          <label for="task-2" class="task-title">Push project to GitHub</label>
+          <span class="priority medium">Medium</span>
+          <time class="due-date" datetime="2026-12-21">Due: 21 Dec 2026</time>
+          <div class="task-actions">
+            <button type="button" class="btn btn-edit">Edit</button>
+            <button type="button" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" id="task-3">
+          <label for="task-3" class="task-title">Practice typing for 30 minutes</label>
+          <span class="priority low">Low</span>
+          <time class="due-date" datetime="2026-12-22">Due: 22 Dec 2026</time>
+          <div class="task-actions">
+            <button type="button" class="btn btn-edit">Edit</button>
+            <button type="button" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+
+        <li class="task-item completed">
+          <input type="checkbox" id="task-4" checked>
+          <label for="task-4" class="task-title">Update LinkedIn profile</label>
+          <span class="priority medium">Medium</span>
+          <time class="due-date" datetime="2026-12-23">Due: 23 Dec 2026</time>
+          <div class="task-actions">
+            <button type="button" class="btn btn-edit">Edit</button>
+            <button type="button" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+
+        <li class="task-item">
+          <input type="checkbox" id="task-5">
+          <label for="task-5" class="task-title">Prepare for the interview</label>
+          <span class="priority high">High</span>
+          <time class="due-date" datetime="2026-12-25">Due: 25 Dec 2026</time>
+          <div class="task-actions">
+            <button type="button" class="btn btn-edit">Edit</button>
+            <button type="button" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 My Daily Tasks. Built by Amna Ishaq.</p>
+  </footer>
+
+</body>
+</html>
+
+/* ===== Responsive design ===== */
+
+/* Tablet: two columns for the form */
+@media (max-width: 900px) {
+  .task-form { grid-template-columns: 1fr 1fr; }
+  .task-form .form-group:first-child { grid-column: 1 / -1; }
+  .task-form .btn-primary { grid-column: 1 / -1; }
+}
+
+/* Mobile: stack the form fields vertically */
+@media (max-width: 600px) {
+  .app-header h1 { font-size: 1.7rem; }
+  .task-form { grid-template-columns: 1fr; }
+  .btn-primary { width: 100%; }
+
+  .list-header { flex-direction: column; align-items: flex-start; }
+  .filters { width: 100%; }
+  .filter-btn { flex: 1; text-align: center; }
+
+  .task-item { flex-wrap: wrap; }
+  .task-title { flex-basis: calc(100% - 2.5rem); }
+  .task-actions { width: 100%; justify-content: flex-end; }
+}
