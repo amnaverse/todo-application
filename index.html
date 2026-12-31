@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Daily Tasks | Todo Application</title>
-  <!-- <link rel="stylesheet" href="css/style.css"> -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -117,26 +117,3 @@
 </body>
 </html>
 
-/* ===== Responsive design ===== */
-
-/* Tablet: two columns for the form */
-@media (max-width: 900px) {
-  .task-form { grid-template-columns: 1fr 1fr; }
-  .task-form .form-group:first-child { grid-column: 1 / -1; }
-  .task-form .btn-primary { grid-column: 1 / -1; }
-}
-
-/* Mobile: stack the form fields vertically */
-@media (max-width: 600px) {
-  .app-header h1 { font-size: 1.7rem; }
-  .task-form { grid-template-columns: 1fr; }
-  .btn-primary { width: 100%; }
-
-  .list-header { flex-direction: column; align-items: flex-start; }
-  .filters { width: 100%; }
-  .filter-btn { flex: 1; text-align: center; }
-
-  .task-item { flex-wrap: wrap; }
-  .task-title { flex-basis: calc(100% - 2.5rem); }
-  .task-actions { width: 100%; justify-content: flex-end; }
-}

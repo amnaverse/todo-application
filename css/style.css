@@ -1,0 +1,156 @@
+/* ===== Base styles ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f3f4f8;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --low: #16a34a;
+  --low-bg: #dcfce7;
+  --medium: #b45309;
+  --medium-bg: #fef3c7;
+  --high: #dc2626;
+  --high-bg: #fee2e2;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+.app-header h1 { font-size: 2.2rem; margin-bottom: 0.25rem; }
+.app-header p { opacity: 0.9; }
+
+.container {
+  max-width: 900px;
+  margin: -1.5rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.card h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+
+/* ===== Form ===== */
+.task-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.form-group input,
+.form-group select {
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; height: 2.75rem; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-edit { background: #e0e7ff; color: var(--primary-dark); padding: 0.4rem 0.8rem; }
+.btn-edit:hover { background: #c7d2fe; }
+.btn-delete { background: var(--high-bg); color: var(--high); padding: 0.4rem 0.8rem; }
+.btn-delete:hover { background: #fecaca; }
+
+/* ===== Filters ===== */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.list-header h2 { margin-bottom: 0; }
+.filters { display: flex; gap: 0.5rem; }
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ===== Task list ===== */
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.task-item input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--primary); }
+.task-title { flex: 1; font-weight: 600; cursor: pointer; }
+.due-date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.task-actions { display: flex; gap: 0.5rem; }
+
+/* Completed tasks: line-through */
+.task-item.completed { background: #f9fafb; }
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Priority labels: different colors */
+.priority {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.priority.low { background: var(--low-bg); color: var(--low); }
+.priority.medium { background: var(--medium-bg); color: var(--medium); }
+.priority.high { background: var(--high-bg); color: var(--high); }
+
+.app-footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem 1rem 2rem;
+  font-size: 0.9rem;
+}
